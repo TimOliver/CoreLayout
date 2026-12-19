@@ -3,9 +3,9 @@
 <span align="center">
 
 [![CI](https://github.com/TimOliver/CoreLayout/workflows/CI/badge.svg)](https://github.com/TimOliver/CoreLayout/actions?query=workflow%3ACI)
-![Version](https://img.shields.io/cocoapods/v/CoreLayout.svg?style=flat)
+[![SwiftPM compatible](https://img.shields.io/badge/SwiftPM-compatible-4BC51D.svg?style=flat)](https://swift.org/package-manager/)
 [![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://raw.githubusercontent.com/TimOliver/CoreLayout/main/LICENSE)
-![Platform](https://img.shields.io/cocoapods/p/CoreLayout.svg?style=flat)
+![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20tvOS-lightgrey.svg?style=flat)
     
 </span>
 
@@ -17,7 +17,7 @@ For this reason, sometimes manual frame layout is still the preferred method. Ho
 
 # Features
 
-* Adds semantically named accessors (eg. `topLeft`) to `CGRect` and `UIView`.
+* Adds semantically named accessors (eg. `topLeft`) to `CGRect` and `UIView`, including leading and trailing variants that flip in right-to-left layouts.
 * Adds convenient offsetting APIs to `CGPoint`.
 * Adds additional sizing mechanisms to `CGSize`.
 * Streamlines configuring rounded `UIView` layers and laying out elements in it appropriately.
@@ -40,32 +40,38 @@ This is super performant and is simple enough to write, but it isn't very easy t
 With Core Layout, the equivalent code becomes this.
 
 ```swift
-redView.rightCenter = containerView.bounds.rightCenter.offsetBy(dx: -10)
+redView.centerRight = containerView.bounds.centerRight.offsetBy(dx: -10)
 ```
 
 By defining and using relative anchors, we can achieve a similar flexibility to Auto Layout, but in a much simpler way.
 
 # Requirements
-* Swift 5
-* UIKit-compatible platforms (iOS, tvOS, Mac Catalyst)
+* Xcode 15 or later
+* iOS 15, tvOS 15 or Mac Catalyst 15 and up
 
 # Installation
 
-Core Layout is a very simple framework and can be easily imported manually or with CocoaPods.
+## Swift Package Manager
+
+In Xcode, choose **File > Add Package Dependencies…** and enter:
+
+```
+https://github.com/TimOliver/CoreLayout.git
+```
+
+Or add it to your `Package.swift`:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/TimOliver/CoreLayout.git", from: "0.1.0")
+]
+```
+
+Then `import CoreLayout` wherever you need it.
 
 ## Manual Installation
 
 Drag the `CoreLayout` folder into your Xcode project.
-
-### CocoaPods
-
-```
-pod 'CoreLayout'
-```
-
-### SPM
-
-I'll add this eventually. But if you want it now, please file a PR!
 
 # Credits
 

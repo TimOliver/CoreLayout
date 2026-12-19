@@ -6,7 +6,11 @@
 //
 
 import XCTest
+#if SWIFT_PACKAGE
+@testable import CoreLayout
+#else
 @testable import CoreLayoutExample
+#endif
 
 class CGSizeTests: XCTestCase {
 
@@ -44,5 +48,15 @@ class CGSizeTests: XCTestCase {
         // Test scaling up with the limiter
         XCTAssertEqual(size.fillingSize(CGSize(width: 2000, height: 2000), upscale: false),
                        CGSize(width: 500, height: 800))
+    }
+
+    func testEmptySizesAreNotScaled() {
+        XCTAssertEqual(CGSize.zero.fittingSize(CGSize(width: 100, height: 100)), .zero)
+        XCTAssertEqual(CGSize(width: 0, height: 50).fillingSize(CGSize(width: 100, height: 100)),
+                       CGSize(width: 0, height: 50))
+    }
+
+    func testBox() {
+        XCTAssertEqual(CGSize.box(size: 44), CGSize(width: 44, height: 44))
     }
 }

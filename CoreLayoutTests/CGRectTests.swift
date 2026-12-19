@@ -6,7 +6,11 @@
 //
 
 import XCTest
+#if SWIFT_PACKAGE
+@testable import CoreLayout
+#else
 @testable import CoreLayoutExample
+#endif
 
 class CGRectTests: XCTestCase {
 

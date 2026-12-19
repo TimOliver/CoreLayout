@@ -99,7 +99,7 @@ public extension CGRect {
 
 // A collection of extensions for accessing
 // semantic corners of a rectangle that will change in right-to-left environments
-extension CGRect {
+public extension CGRect {
 
     /// The position of the top leading corner of this rectangle
     /// (Top left by default, top right in RTL languages)
@@ -114,7 +114,7 @@ extension CGRect {
         }
     }
 
-    /// The position of the top leading corner of this rectangle
+    /// The position of the top trailing corner of this rectangle
     /// (Top right by default, top left in RTL languages)
     var topTrailing: CGPoint {
         get { CGPoint.isRightToLeftLayoutDirection ? topLeft : topRight }
@@ -140,7 +140,7 @@ extension CGRect {
         }
     }
 
-    /// The position of the top leading corner of this rectangle
+    /// The position of the middle of the trailing edge of this rectangle
     /// (Center right by default, center left in RTL languages)
     var centerTrailing: CGPoint {
         get { CGPoint.isRightToLeftLayoutDirection ? centerLeft : centerRight }
@@ -166,8 +166,8 @@ extension CGRect {
         }
     }
 
-    /// The position of the top leading corner of this rectangle
-    /// (Top left by default, top right in RTL languages)
+    /// The position of the bottom trailing corner of this rectangle
+    /// (Bottom right by default, bottom left in RTL languages)
     var bottomTrailing: CGPoint {
         get { CGPoint.isRightToLeftLayoutDirection ? bottomLeft : bottomRight }
         set {

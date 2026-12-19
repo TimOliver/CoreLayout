@@ -31,8 +31,8 @@ public extension CGPoint {
 
     /// Returns an offset of this point by separate X and Y values
     /// - Parameters:
-    ///   - x: The number of points to offset the X value
-    ///   - y: The number of points to offset the Y value
+    ///   - dx: The number of points to offset the X value
+    ///   - dy: The number of points to offset the Y value
     func offsetBy(dx: CGFloat = 0.0, dy: CGFloat = 0.0) -> CGPoint {
         return CGPoint(x: x + dx, y: y + dy)
     }
@@ -47,8 +47,8 @@ public extension CGPoint {
     /// Returns an offset of this point by separate X and Y values, while also
     /// semantically adjusting for right-to-left UI environments
     /// - Parameters:
-    ///   - x: The number of points to offset the X value
-    ///   - y: The number of points to offset the Y value
+    ///   - dx: The number of points to offset the X value
+    ///   - dy: The number of points to offset the Y value
     func leadingOffsetBy(dx: CGFloat = 0.0, dy: CGFloat = 0.0) -> CGPoint {
         var output = CGPoint.zero
         output.y = self.y + dy

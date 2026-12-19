@@ -34,6 +34,9 @@ extension CGSize {
     ///              or capped at the current size
     /// - Returns: The final size, scaled down to fit the requested size.
     public func fittingSize(_ size: CGSize, upscale: Bool = true) -> CGSize {
+        // An empty size has no aspect ratio to scale
+        guard width > 0, height > 0 else { return self }
+
         // In order to fit the size, we need the smaller scale
         let scale = min(size.width / self.width, size.height / self.height)
 
@@ -54,6 +57,9 @@ extension CGSize {
     ///              or capped at the current size
     /// - Returns: The final size, scaled down to fill the requested size.
     public func fillingSize(_ size: CGSize, upscale: Bool = true) -> CGSize {
+        // An empty size has no aspect ratio to scale
+        guard width > 0, height > 0 else { return self }
+
         // In order to fill the size, we need the larger scale
         let scale = max(size.width / self.width, size.height / self.height)
 
@@ -69,7 +75,7 @@ extension CGSize {
 
 // MARK: - Convenience Initializers -
 
-extension CGSize {
+public extension CGSize {
 
     /// Creates a new size struct with equal width and height
     /// - Parameter size: The value for both width and height
